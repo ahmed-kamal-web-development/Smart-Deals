@@ -1,1170 +1,189 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Deals Hub | مركز الصفقات الذكية</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <!-- AOS Animations -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        :root {
-            --bg: #0a0a0a;
-            --surface: #121212;
-            --surface-light: #1a1a1a;
-            --text: #ffffff;
-            --text-muted: #b0b0b0;
-            --blue: #0066ff;
-            --blue-hover: #0052cc;
-            --border: #2a2a2a;
-            --radius: 20px;
-            --radius-sm: 12px;
-            --transition: 0.3s ease;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header */
-        .header {
-            background-color: rgba(10, 10, 10, 0.95);
-            backdrop-filter: blur(10px);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid var(--border);
-            padding: 15px 0;
-        }
-
-        .header .container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .logo {
-            font-size: 28px;
-            font-weight: 800;
-            color: var(--blue);
-            letter-spacing: 1px;
-        }
-
-        .logo span {
-            color: var(--text);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 25px;
-            align-items: center;
-            list-style: none;
-        }
-
-        .nav-links a {
-            font-weight: 600;
-            transition: color var(--transition);
-            position: relative;
-        }
-
-        .nav-links a:hover {
-            color: var(--blue);
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .search-box {
-            background-color: var(--surface-light);
-            border: 1px solid var(--border);
-            border-radius: 30px;
-            padding: 8px 15px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .search-box input {
-            background: none;
-            border: none;
-            color: var(--text);
-            font-family: inherit;
-            width: 120px;
-            outline: none;
-        }
-
-        .search-box i {
-            color: var(--text-muted);
-        }
-
-        .cart-btn {
-            background: none;
-            border: none;
-            color: var(--text);
-            font-size: 22px;
-            cursor: pointer;
-            position: relative;
-            transition: color var(--transition);
-        }
-
-        .cart-btn:hover {
-            color: var(--blue);
-        }
-
-        .cart-count {
-            position: absolute;
-            top: -8px;
-            right: -12px;
-            background: var(--blue);
-            color: #fff;
-            border-radius: 50%;
-            width: 20px;
-            height: 20px;
-            font-size: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Buttons */
-        .btn {
-            display: inline-block;
-            padding: 12px 30px;
-            border-radius: 30px;
-            font-weight: 700;
-            font-family: inherit;
-            cursor: pointer;
-            border: none;
-            transition: all var(--transition);
-            text-align: center;
-        }
-
-        .btn-primary {
-            background-color: var(--blue);
-            color: #fff;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--blue-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 102, 255, 0.3);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--blue);
-            color: var(--blue);
-        }
-
-        .btn-outline:hover {
-            background: var(--blue);
-            color: #fff;
-            transform: translateY(-2px);
-        }
-
-        /* Hero */
-        .hero {
-            padding: 80px 0;
-            text-align: center;
-            background: radial-gradient(circle at 50% 0%, #0a1a2e 0%, var(--bg) 70%);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .hero h1 {
-            font-size: 48px;
-            font-weight: 800;
-            margin-bottom: 20px;
-            line-height: 1.3;
-        }
-
-        .hero p {
-            font-size: 18px;
-            color: var(--text-muted);
-            max-width: 700px;
-            margin: 0 auto 30px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        /* Section titles */
-        .section-title {
-            font-size: 32px;
-            font-weight: 800;
-            margin-bottom: 40px;
-            text-align: center;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 80px;
-            height: 4px;
-            background: var(--blue);
-            margin: 15px auto 0;
-            border-radius: 2px;
-        }
-
-        /* Filter tabs */
-        .filter-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: center;
-            margin-bottom: 40px;
-        }
-
-        .filter-tab {
-            padding: 8px 20px;
-            background: var(--surface-light);
-            border: 1px solid var(--border);
-            border-radius: 30px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all var(--transition);
-            font-family: inherit;
-            color: var(--text);
-        }
-
-        .filter-tab.active {
-            background: var(--blue);
-            border-color: var(--blue);
-            color: #fff;
-        }
-
-        /* Services Grid */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 25px;
-            margin-bottom: 80px;
-        }
-
-        .service-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            overflow: hidden;
-            transition: all var(--transition);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .service-card:hover {
-            border-color: var(--blue);
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0, 102, 255, 0.2);
-        }
-
-        .service-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            background: var(--surface-light);
-        }
-
-        .service-card-body {
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
-        .service-card h3 {
-            font-size: 22px;
-            margin-bottom: 10px;
-        }
-
-        .service-card .desc {
-            color: var(--text-muted);
-            margin-bottom: 15px;
-            font-size: 14px;
-            flex: 1;
-        }
-
-        .features-list {
-            list-style: none;
-            margin-bottom: 15px;
-        }
-
-        .features-list li {
-            font-size: 14px;
-            margin-bottom: 5px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--text-muted);
-        }
-
-        .features-list i {
-            color: var(--blue);
-            font-size: 12px;
-        }
-
-        .price {
-            font-size: 24px;
-            font-weight: 800;
-            color: var(--blue);
-            margin-bottom: 15px;
-        }
-
-        .price small {
-            font-size: 14px;
-            font-weight: 400;
-            color: var(--text-muted);
-        }
-
-        /* Modal */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2000;
-            visibility: hidden;
-            opacity: 0;
-            transition: all var(--transition);
-        }
-
-        .modal-overlay.active {
-            visibility: visible;
-            opacity: 1;
-        }
-
-        .modal {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            max-width: 600px;
-            width: 90%;
-            padding: 30px;
-            position: relative;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-
-        .modal .close-modal {
-            position: absolute;
-            top: 15px;
-            left: 20px;
-            background: none;
-            border: none;
-            color: var(--text);
-            font-size: 24px;
-            cursor: pointer;
-        }
-
-        /* Cart Sidebar */
-        .cart-sidebar {
-            position: fixed;
-            top: 0;
-            right: -400px;
-            width: 380px;
-            max-width: 90vw;
-            height: 100%;
-            background: var(--surface);
-            border-left: 1px solid var(--border);
-            z-index: 1500;
-            transition: right var(--transition);
-            display: flex;
-            flex-direction: column;
-            padding: 20px;
-            overflow-y: auto;
-        }
-
-        .cart-sidebar.active {
-            right: 0;
-        }
-
-        .cart-sidebar h3 {
-            margin-bottom: 20px;
-            font-size: 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .cart-items {
-            flex: 1;
-            list-style: none;
-        }
-
-        .cart-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .cart-item-info h4 {
-            font-size: 16px;
-        }
-
-        .cart-item-info p {
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
-        .remove-item {
-            color: #ff4444;
-            cursor: pointer;
-            font-size: 18px;
-        }
-
-        .cart-total {
-            margin: 20px 0;
-            font-size: 20px;
-            font-weight: 800;
-            text-align: left;
-        }
-
-        .cart-sidebar .btn {
-            width: 100%;
-        }
-
-        /* Previous Works */
-        .works-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 25px;
-            margin-bottom: 80px;
-        }
-
-        .work-card {
-            background: var(--surface);
-            border-radius: var(--radius);
-            overflow: hidden;
-            border: 1px solid var(--border);
-            transition: var(--transition);
-        }
-
-        .work-card:hover {
-            border-color: var(--blue);
-            transform: scale(1.02);
-        }
-
-        .work-card img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-        }
-
-        .work-card h3 {
-            padding: 15px;
-            font-size: 18px;
-        }
-
-        /* Testimonials */
-        .testimonials-carousel {
-            display: flex;
-            gap: 25px;
-            overflow-x: auto;
-            padding-bottom: 20px;
-            scroll-snap-type: x mandatory;
-            margin-bottom: 80px;
-        }
-
-        .testimonial-card {
-            min-width: 300px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 25px;
-            scroll-snap-align: start;
-            transition: var(--transition);
-        }
-
-        .testimonial-card .stars {
-            color: #ffc107;
-            margin-bottom: 10px;
-        }
-
-        .testimonial-card p {
-            color: var(--text-muted);
-            margin-bottom: 15px;
-        }
-
-        .client-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .client-info img {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-
-        /* FAQ */
-        .faq-list {
-            max-width: 800px;
-            margin: 0 auto 80px;
-        }
-
-        .faq-item {
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            margin-bottom: 10px;
-            overflow: hidden;
-            background: var(--surface);
-        }
-
-        .faq-question {
-            padding: 20px;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--surface-light);
-        }
-
-        .faq-answer {
-            padding: 0 20px;
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease, padding 0.3s ease;
-            color: var(--text-muted);
-            background: var(--surface);
-        }
-
-        .faq-item.active .faq-answer {
-            padding: 20px;
-            max-height: 300px;
-        }
-
-        /* Calculator */
-        .calculator {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 30px;
-            max-width: 600px;
-            margin: 0 auto 80px;
-        }
-
-        .calc-group {
-            margin-bottom: 25px;
-        }
-
-        .calc-group label {
-            font-weight: 700;
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        .calc-options {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .calc-option {
-            padding: 10px 20px;
-            border: 1px solid var(--border);
-            border-radius: 30px;
-            cursor: pointer;
-            transition: all var(--transition);
-        }
-
-        .calc-option.selected {
-            background: var(--blue);
-            border-color: var(--blue);
-        }
-
-        .total-price {
-            font-size: 28px;
-            font-weight: 800;
-            color: var(--blue);
-            margin: 20px 0;
-            text-align: center;
-        }
-
-        /* Contact */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            margin-bottom: 80px;
-        }
-
-        .contact-info a {
-            display: block;
-            margin-bottom: 15px;
-            font-size: 18px;
-            transition: color var(--transition);
-        }
-
-        .contact-info i {
-            width: 30px;
-            color: var(--blue);
-        }
-
-        .contact-form input,
-        .contact-form textarea {
-            width: 100%;
-            padding: 12px;
-            background: var(--surface-light);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            color: var(--text);
-            font-family: inherit;
-            margin-bottom: 15px;
-        }
-
-        /* Footer */
-        .footer {
-            text-align: center;
-            padding: 30px 0;
-            border-top: 1px solid var(--border);
-            color: var(--text-muted);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 32px;
-            }
-            .nav-links {
-                display: none;
-            }
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Overlay for cart */
-        .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.6);
-            z-index: 1400;
-            display: none;
-        }
-        .overlay.active {
-            display: block;
-        }
-    </style>
-</head>
-<body>
-    <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <div class="logo">Smart<span>Deals</span></div>
-            <ul class="nav-links">
-                <li><a href="#">من نحن</a></li>
-                <li><a href="#services">الخدمات</a></li>
-                <li><a href="#contact">تواصل معنا</a></li>
-            </ul>
-            <div class="header-actions">
-                <div class="search-box">
-                    <i class="fas fa-search"></i>
-                    <input type="text" id="searchInput" placeholder="بحث...">
-                </div>
-                <button class="cart-btn" id="cartToggle">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span class="cart-count" id="cartCount">0</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Hero -->
-    <section class="hero" data-aos="fade-up">
-        <div class="container">
-            <h1>أفضل الصفقات والخدمات الرقمية في مكان واحد</h1>
-            <p>مركز صفقات ذكي يضم كل ما تحتاجه لتطوير أعمالك الرقمية باحترافية وسرعة</p>
-            <div class="hero-buttons">
-                <a href="#services" class="btn btn-primary">استكشف الخدمات</a>
-                <a href="#contact" class="btn btn-outline">تواصل معنا</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="services" class="container" data-aos="fade-up">
-        <h2 class="section-title">خدماتنا</h2>
-        <div class="filter-tabs" id="filterTabs"></div>
-        <div class="services-grid" id="servicesGrid"></div>
-    </section>
-
-    <!-- Previous Works -->
-    <section class="container" data-aos="fade-up">
-        <h2 class="section-title">أعمال سابقة</h2>
-        <div class="works-grid" id="worksGrid"></div>
-    </section>
-
-    <!-- Testimonials -->
-    <section class="container" data-aos="fade-up">
-        <h2 class="section-title">آراء العملاء</h2>
-        <div class="testimonials-carousel" id="testimonialsContainer"></div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="container" data-aos="fade-up">
-        <h2 class="section-title">الأسئلة الشائعة</h2>
-        <div class="faq-list" id="faqList"></div>
-    </section>
-
-    <!-- Calculator -->
-    <section class="container" data-aos="fade-up">
-        <h2 class="section-title">حاسبة الأسعار الذكية</h2>
-        <div class="calculator" id="calculator">
-            <div class="calc-group">
-                <label>اختر نوع الخدمة الأساسية</label>
-                <div class="calc-options" id="calcServiceOptions">
-                    <div class="calc-option selected" data-type="company-site" data-price="3000">موقع شركة (3000 ج)</div>
-                    <div class="calc-option" data-type="store" data-price="5000">متجر إلكتروني (5000 ج)</div>
-                    <div class="calc-option" data-type="app" data-price="7000">تطبيق جوال (7000 ج)</div>
-                </div>
-            </div>
-            <div class="calc-group">
-                <label>إضافات</label>
-                <div class="calc-options" id="calcAddons">
-                    <label style="display:flex; align-items:center; gap:8px; margin-bottom:5px;"><input type="checkbox" data-addon="logo" data-price="500"> لوجو احترافي (500 ج)</label>
-                    <label style="display:flex; align-items:center; gap:8px; margin-bottom:5px;"><input type="checkbox" data-addon="hosting" data-price="1000"> استضافة لمدة سنة (1000 ج)</label>
-                    <label style="display:flex; align-items:center; gap:8px; margin-bottom:5px;"><input type="checkbox" data-addon="support" data-price="1500"> دعم فني شهري (1500 ج)</label>
-                </div>
-            </div>
-            <div class="total-price" id="calcTotal">المجموع: 3000 جنيه</div>
-            <button class="btn btn-primary" id="calcWhatsAppBtn" style="width:100%;">إرسال الطلب على واتساب</button>
-        </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="container" data-aos="fade-up">
-        <h2 class="section-title">تواصل معنا</h2>
-        <div class="contact-grid">
-            <div class="contact-info">
-                <a href="https://wa.me/201000000000" target="_blank"><i class="fab fa-whatsapp"></i> واتساب</a>
-                <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i> فيسبوك</a>
-                <a href="mailto:info@smartdeals.com"><i class="fas fa-envelope"></i> info@smartdeals.com</a>
-            </div>
-            <form class="contact-form" onsubmit="event.preventDefault(); alert('شكراً لتواصلك!')">
-                <input type="text" placeholder="الاسم" required>
-                <input type="email" placeholder="البريد الإلكتروني" required>
-                <textarea rows="4" placeholder="رسالتك"></textarea>
-                <button class="btn btn-primary" type="submit">إرسال</button>
-            </form>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <p>© 2025 Smart Deals Hub. جميع الحقوق محفوظة.</p>
-    </footer>
-
-    <!-- Service Detail Modal -->
-    <div class="modal-overlay" id="modalOverlay">
-        <div class="modal" id="modalContent"></div>
-    </div>
-
-    <!-- Cart Sidebar -->
-    <div class="overlay" id="cartOverlay"></div>
-    <div class="cart-sidebar" id="cartSidebar">
-        <h3>سلة الطلبات <i class="fas fa-times" id="closeCart" style="cursor:pointer;"></i></h3>
-        <ul class="cart-items" id="cartItems"></ul>
-        <div class="cart-total" id="cartTotal">الإجمالي: 0 جنيه</div>
-        <button class="btn btn-primary" id="cartWhatsAppBtn">اطلب الآن عبر واتساب</button>
-    </div>
-
-    <!-- AOS JS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({ duration: 800, once: true });
-
-        // WhatsApp number (replace with your own)
-        const whatsappNumber = '201000000000';
-
-        // Services Data
-        const services = [
-            { id: 1, title: 'موقع شركة', category: 'تصميم المواقع', image: 'https://placehold.co/600x400/1a1a1a/0066ff?text=Company+Site', desc: 'موقع احترافي لشركتك مع صفحات متعددة', price: 3000, features: ['تصميم عصري', 'متجاوب', 'SEO أساسي', '5 صفحات'] },
-            { id: 2, title: 'متجر إلكتروني', category: 'تصميم المواقع', image: 'https://placehold.co/600x400/1a1a1a/0066ff?text=E-Store', desc: 'متجر متكامل مع سلة ودفع', price: 5000, features: ['لوحة تحكم', 'إدارة منتجات', 'بوابة دفع', 'استضافة'] },
-            { id: 3, title: 'صفحة هبوط', category: 'تصميم المواقع', image: 'https://placehold.co/600x400/1a1a1a/0066ff?text=Landing', desc: 'صفحة هبوط احترافية عالية التحويل', price: 1500, features: ['تصميم جذاب', 'نموذج تواصل', 'متوافقة مع الجوال'] },
-            { id: 4, title: 'موقع شخصي', category: 'تصميم المواقع', image: 'https://placehold.co/600x400/1a1a1a/0066ff?text=Personal', desc: 'موقع شخصي يعرض أعمالك وسيرتك', price: 2000, features: ['معرض أعمال', 'سيرة ذاتية', 'مدونة'] },
-            { id: 5, title: 'تحويل موقع لتطبيق', category: 'التطبيقات', image: 'https://placehold.co/600x400/1a1a1a/0066ff?text=Web+to+App', desc: 'تحويل موقعك إلى تطبيق أندرويد', price: 4000, features: ['تطبيق أندرويد', 'إشعارات', 'ربط مع الموقع'] },
-            { id: 6, title: 'تطبيق شركة', category: 'التطبيقات', image: 'https://placehold.co/600x400/1a1a1a/0066ff?text=Company+App', desc: 'تطبيق مخصص لشركتك', price: 6000, features: ['لوحة تحكم', 'ملفات تعريف', 'دعم فني'] },
-            { id: 7, title: 'تطبيق متجر', category: 'التطبيقات', image: 'https://placehold.co/600x400/1a1a1a/0066ff?text=Store+App', desc: 'تطبيق متجر إلكتروني كامل', price: 8000, features: ['سلة مشتريات', 'دفع إلكتروني', 'إشعارات'] },
-            { id: 8, title: 'إدارة صفحات', category: 'التسويق', image: 'https://placehold.co/600x400/1a1a1a/0066ff?text=Social+Media', desc: 'إدارة صفحات التواصل الاجتماعي', price: 2500, features: ['جدولة منشورات', 'تقارير', 'تفاعل'] },
-            { id: 9, title: 'إعلانات', category: 'التسويق', image: 'https://placehold.co/600x400/1a1a1a/0066ff?text=Ads', desc: 'حملات إعلانية ممولة', price: 3000, features: ['استهداف دقيق', 'تحليل', 'تحسين مستمر'] },
-            { id: 10, title: 'تصميم منشورات', category: 'التسويق', image: 'https://placehold.co/600x400/1a1a1a/0066ff?text=Post+Design', desc: 'تصميم منشورات سوشيال ميديا', price: 1000, features: ['10 منشورات', 'تصميم احترافي', 'تعديلات'] },
-            { id: 11, title: 'لوجو', category: 'التصميم', image: 'https://placehold.co/600x400/1a1a1a/0066ff?text=Logo', desc: 'تصميم لوجو احترافي', price: 800, features: ['3 نماذج', 'تعديلات مفتوحة', 'ملفات مفتوحة'] },
-            { id: 12, title: 'هوية بصرية', category: 'التصميم', image: 'https://placehold.co/600x400/1a1a1a/0066ff?text=Branding', desc: 'هوية بصرية كاملة', price: 2500, features: ['لوجو', 'ألوان', 'خطوط', 'كتيب'] },
-            { id: 13, title: 'كروت شخصية', category: 'التصميم', image: 'https://placehold.co/600x400/1a1a1a/0066ff?text=Business+Card', desc: 'تصميم كارت شخصي', price: 400, features: ['وجهين', 'جاهز للطباعة'] },
-            { id: 14, title: 'بنرات', category: 'التصميم', image: 'https://placehold.co/600x400/1a1a1a/0066ff?text=Banners', desc: 'بنرات إعلانية متحركة', price: 600, features: ['مقاسات متعددة', 'GIF/static'] },
-            { id: 15, title: 'QR Code', category: 'أدوات رقمية', image: 'https://placehold.co/600x400/1a1a1a/0066ff?text=QR', desc: 'توليد QR Code مخصص', price: 200, features: ['تصميم مخصص', 'تحليلات'] },
-            { id: 16, title: 'صفحات روابط', category: 'أدوات رقمية', image: 'https://placehold.co/600x400/1a1a1a/0066ff?text=Link+Page', desc: 'صفحة روابط مثل Linktree', price: 500, features: ['تصميم أنيق', 'إحصائيات'] },
-            { id: 17, title: 'أنظمة حجز', category: 'أدوات رقمية', image: 'https://placehold.co/600x400/1a1a1a/0066ff?text=Booking', desc: 'نظام حجز مواعيد أونلاين', price: 3500, features: ['تقويم', 'إشعارات', 'دفع'] },
-            { id: 18, title: 'أنظمة متابعة', category: 'أدوات رقمية', image: 'https://placehold.co/600x400/1a1a1a/0066ff?text=CRM', desc: 'نظام متابعة عملاء', price: 4000, features: ['قاعدة بيانات', 'تقارير', 'أتمتة'] }
-        ];
-
-        const categories = ['الكل', ...new Set(services.map(s => s.category))];
-        let activeCategory = 'الكل';
-        let cart = JSON.parse(localStorage.getItem('smartDealsCart')) || [];
-
-        // DOM elements
-        const filterTabs = document.getElementById('filterTabs');
-        const servicesGrid = document.getElementById('servicesGrid');
-        const searchInput = document.getElementById('searchInput');
-        const modalOverlay = document.getElementById('modalOverlay');
-        const modalContent = document.getElementById('modalContent');
-        const cartSidebar = document.getElementById('cartSidebar');
-        const cartOverlay = document.getElementById('cartOverlay');
-        const cartItemsEl = document.getElementById('cartItems');
-        const cartTotalEl = document.getElementById('cartTotal');
-        const cartCountEl = document.getElementById('cartCount');
-        const cartToggle = document.getElementById('cartToggle');
-        const closeCart = document.getElementById('closeCart');
-        const cartWhatsAppBtn = document.getElementById('cartWhatsAppBtn');
-
-        // Initialize
-        function renderCategories() {
-            filterTabs.innerHTML = categories.map(cat => `
-                <button class="filter-tab ${cat === activeCategory ? 'active' : ''}" data-category="${cat}">${cat}</button>
-            `).join('');
-            document.querySelectorAll('.filter-tab').forEach(tab => {
-                tab.addEventListener('click', () => {
-                    activeCategory = tab.dataset.category;
-                    renderCategories();
-                    renderServices();
-                });
-            });
-        }
-
-        function renderServices(filterText = '') {
-            let filtered = services;
-            if (activeCategory !== 'الكل') {
-                filtered = filtered.filter(s => s.category === activeCategory);
-            }
-            if (filterText.trim()) {
-                const term = filterText.trim().toLowerCase();
-                filtered = filtered.filter(s => s.title.includes(term) || s.desc.includes(term) || s.category.includes(term));
-            }
-            servicesGrid.innerHTML = filtered.map(service => `
-                <div class="service-card" data-aos="fade-up">
-                    <img src="${service.image}" alt="${service.title}">
-                    <div class="service-card-body">
-                        <h3>${service.title}</h3>
-                        <p class="desc">${service.desc}</p>
-                        <ul class="features-list">
-                            ${service.features.map(f => `<li><i class="fas fa-check-circle"></i> ${f}</li>`).join('')}
-                        </ul>
-                        <div class="price">${service.price} <small>جنيه</small></div>
-                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                            <button class="btn btn-primary add-to-cart" data-id="${service.id}">أضف للسلة</button>
-                            <button class="btn btn-outline details-btn" data-id="${service.id}">تفاصيل</button>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-            attachCardEvents();
-        }
-
-        function attachCardEvents() {
-            document.querySelectorAll('.add-to-cart').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const id = parseInt(btn.dataset.id);
-                    addToCart(id);
-                });
-            });
-            document.querySelectorAll('.details-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const id = parseInt(btn.dataset.id);
-                    openModal(id);
-                });
-            });
-        }
-
-        // Cart logic
-        function addToCart(serviceId) {
-            const service = services.find(s => s.id === serviceId);
-            cart.push(service);
-            saveCart();
-            updateCartUI();
-            showToast('تمت الإضافة إلى السلة');
-        }
-
-        function removeFromCart(index) {
-            cart.splice(index, 1);
-            saveCart();
-            updateCartUI();
-        }
-
-        function saveCart() {
-            localStorage.setItem('smartDealsCart', JSON.stringify(cart));
-        }
-
-        function updateCartUI() {
-            const count = cart.length;
-            cartCountEl.textContent = count;
-            renderCartItems();
-            updateCartTotal();
-        }
-
-        function renderCartItems() {
-            if (cart.length === 0) {
-                cartItemsEl.innerHTML = '<li style="text-align:center; color:var(--text-muted);">السلة فارغة</li>';
-            } else {
-                cartItemsEl.innerHTML = cart.map((item, index) => `
-                    <li class="cart-item">
-                        <div class="cart-item-info">
-                            <h4>${item.title}</h4>
-                            <p>${item.price} جنيه</p>
-                        </div>
-                        <i class="fas fa-trash-alt remove-item" data-index="${index}"></i>
-                    </li>
-                `).join('');
-                document.querySelectorAll('.remove-item').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        const index = parseInt(btn.dataset.index);
-                        removeFromCart(index);
-                    });
-                });
-            }
-        }
-
-        function updateCartTotal() {
-            const total = cart.reduce((sum, item) => sum + item.price, 0);
-            cartTotalEl.textContent = `الإجمالي: ${total} جنيه`;
-        }
-
-        function generateCartWhatsAppMessage() {
-            if (cart.length === 0) return '';
-            let msg = 'مرحباً Smart Deals 🚀%0Aأريد طلب:%0A';
-            let total = 0;
-            cart.forEach(item => {
-                msg += `- ${item.title}%0A`;
-                total += item.price;
-            });
-            msg += `%0Aالإجمالي: ${total} جنيه`;
-            return msg;
-        }
-
-        function openCartWhatsApp() {
-            if (cart.length === 0) {
-                alert('السلة فارغة، أضف خدمات أولاً');
-                return;
-            }
-            const message = generateCartWhatsAppMessage();
-            const url = `https://wa.me/${whatsappNumber}?text=${message}`;
-            window.open(url, '_blank');
-        }
-
-        // Modal
-        function openModal(serviceId) {
-            const service = services.find(s => s.id === serviceId);
-            modalContent.innerHTML = `
-                <button class="close-modal" id="closeModalBtn"><i class="fas fa-times"></i></button>
-                <img src="${service.image}" style="width:100%; border-radius:12px; margin-bottom:20px;">
-                <h2>${service.title}</h2>
-                <p style="color:var(--text-muted);">${service.desc}</p>
-                <ul style="margin:15px 0; list-style:none;">
-                    ${service.features.map(f => `<li><i class="fas fa-check-circle" style="color:var(--blue); margin-left:8px;"></i> ${f}</li>`).join('')}
-                </ul>
-                <div class="price">${service.price} <small>جنيه</small></div>
-                <button class="btn btn-primary" id="modalAddToCart" data-id="${service.id}" style="width:100%; margin-bottom:10px;">أضف للسلة</button>
-                <button class="btn btn-outline" id="modalWhatsAppBtn" data-id="${service.id}" style="width:100%;">اطلب عبر واتساب</button>
-            `;
-            modalOverlay.classList.add('active');
-            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
-            document.getElementById('modalAddToCart').addEventListener('click', function() {
-                addToCart(parseInt(this.dataset.id));
-                closeModal();
-            });
-            document.getElementById('modalWhatsAppBtn').addEventListener('click', function() {
-                const s = services.find(s => s.id === parseInt(this.dataset.id));
-                const msg = `مرحباً Smart Deals 🚀%0Aأريد طلب: ${s.title}%0Aالسعر: ${s.price} جنيه`;
-                window.open(`https://wa.me/${whatsappNumber}?text=${msg}`, '_blank');
-            });
-        }
-
-        function closeModal() {
-            modalOverlay.classList.remove('active');
-        }
-
-        modalOverlay.addEventListener('click', (e) => {
-            if (e.target === modalOverlay) closeModal();
-        });
-
-        // Cart sidebar toggle
-        function openCart() {
-            cartSidebar.classList.add('active');
-            cartOverlay.classList.add('active');
-        }
-
-        function closeCartSidebar() {
-            cartSidebar.classList.remove('active');
-            cartOverlay.classList.remove('active');
-        }
-
-        cartToggle.addEventListener('click', openCart);
-        closeCart.addEventListener('click', closeCartSidebar);
-        cartOverlay.addEventListener('click', closeCartSidebar);
-
-        cartWhatsAppBtn.addEventListener('click', openCartWhatsApp);
-
-        // Search
-        searchInput.addEventListener('input', (e) => {
-            renderServices(e.target.value);
-        });
-
-        // Previous Works
-        const works = [
-            { title: 'Smart Deals', img: 'https://placehold.co/600x400/1a1a1a/0066ff?text=Smart+Deals' },
-            { title: 'A.K Tech', img: 'https://placehold.co/600x400/1a1a1a/0066ff?text=AK+Tech' },
-            { title: 'موقع الصيدلية', img: 'https://placehold.co/600x400/1a1a1a/0066ff?text=Pharmacy' },
-            { title: 'موقع الميزانية', img: 'https://placehold.co/600x400/1a1a1a/0066ff?text=Budget' }
-        ];
-        document.getElementById('worksGrid').innerHTML = works.map(w => `
-            <div class="work-card" data-aos="zoom-in">
-                <img src="${w.img}" alt="${w.title}">
-                <h3>${w.title}</h3>
-            </div>
-        `).join('');
-
-        // Testimonials
-        const testimonials = [
-            { stars: 5, text: 'خدمة ممتازة وتصميم احترافي، أنصح بهم بشدة.', name: 'أحمد محمد', img: 'https://placehold.co/100x100/333/0066ff?text=A' },
-            { stars: 4, text: 'سرعة في التنفيذ ودعم فني رائع.', name: 'سارة علي', img: 'https://placehold.co/100x100/333/0066ff?text=S' },
-            { stars: 5, text: 'حولوا فكرتي إلى واقع بشكل أفضل مما توقعت.', name: 'خالد يوسف', img: 'https://placehold.co/100x100/333/0066ff?text=K' }
-        ];
-        document.getElementById('testimonialsContainer').innerHTML = testimonials.map(t => `
-            <div class="testimonial-card" data-aos="fade-left">
-                <div class="stars">${'★'.repeat(t.stars)}${'☆'.repeat(5-t.stars)}</div>
-                <p>"${t.text}"</p>
-                <div class="client-info">
-                    <img src="${t.img}" alt="${t.name}">
-                    <strong>${t.name}</strong>
-                </div>
-            </div>
-        `).join('');
-
-        // FAQ
-        const faqs = [
-            { q: 'مدة التنفيذ؟', a: 'تتراوح من 3 إلى 10 أيام عمل حسب حجم المشروع.' },
-            { q: 'طرق الدفع؟', a: 'تحويل بنكي، فودافون كاش، أو باي بال.' },
-            { q: 'هل يوجد دعم فني؟', a: 'نعم، نقدم دعم فني لمدة شهر مجاناً مع كل مشروع.' }
-        ];
-        document.getElementById('faqList').innerHTML = faqs.map((faq, i) => `
-            <div class="faq-item">
-                <div class="faq-question" data-index="${i}">
-                    ${faq.q}
-                    <i class="fas fa-chevron-down"></i>
-                </div>
-                <div class="faq-answer">${faq.a}</div>
-            </div>
-        `).join('');
-        document.querySelectorAll('.faq-question').forEach(q => {
-            q.addEventListener('click', function() {
-                const item = this.parentElement;
-                item.classList.toggle('active');
-            });
-        });
-
-        // Calculator
-        let calcBasePrice = 3000;
-        const calcServiceOptions = document.querySelectorAll('#calcServiceOptions .calc-option');
-        const calcAddonCheckboxes = document.querySelectorAll('#calcAddons input[type="checkbox"]');
-        const calcTotalDisplay = document.getElementById('calcTotal');
-        const calcWhatsAppBtn = document.getElementById('calcWhatsAppBtn');
-
-        function updateCalculatorTotal() {
-            let total = calcBasePrice;
-            calcAddonCheckboxes.forEach(cb => {
-                if (cb.checked) total += parseInt(cb.dataset.price);
-            });
-            calcTotalDisplay.textContent = `المجموع: ${total} جنيه`;
-        }
-
-        calcServiceOptions.forEach(opt => {
-            opt.addEventListener('click', function() {
-                calcServiceOptions.forEach(o => o.classList.remove('selected'));
-                this.classList.add('selected');
-                calcBasePrice = parseInt(this.dataset.price);
-                updateCalculatorTotal();
-            });
-        });
-
-        calcAddonCheckboxes.forEach(cb => cb.addEventListener('change', updateCalculatorTotal));
-
-        calcWhatsAppBtn.addEventListener('click', () => {
-            const selectedService = document.querySelector('#calcServiceOptions .calc-option.selected');
-            const serviceName = selectedService ? selectedService.textContent.split(' (')[0] : 'خدمة';
-            const totalText = calcTotalDisplay.textContent.replace('المجموع: ', '').replace(' جنيه', '');
-            let addons = [];
-            calcAddonCheckboxes.forEach(cb => {
-                if (cb.checked) addons.push(cb.parentElement.textContent.trim());
-            });
-            let msg = `مرحباً Smart Deals 🚀%0Aأريد طلب من حاسبة الأسعار:%0A- ${serviceName}`;
-            if (addons.length) msg += `%0Aالإضافات:%0A${addons.map(a => `- ${a}`).join('%0A')}`;
-            msg += `%0Aالإجمالي: ${totalText} جنيه`;
-            window.open(`https://wa.me/${whatsappNumber}?text=${msg}`, '_blank');
-        });
-
-        // Toast
-        function showToast(message) {
-            const toast = document.createElement('div');
-            toast.style.cssText = 'position:fixed; bottom:20px; right:20px; background:var(--blue); color:#fff; padding:12px 24px; border-radius:30px; z-index:3000; animation: fadeInOut 2s forwards;';
-            toast.textContent = message;
-            document.body.appendChild(toast);
-            setTimeout(() => toast.remove(), 2000);
-        }
-
-        // Init
-        renderCategories();
-        renderServices();
-        updateCartUI();
-
-        // Initial calculator
-        updateCalculatorTotal();
-    </script>
-</body>
-</html>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2a4a"><meta name="color-scheme" content="light"><meta name="description" content="Smart Deals: منتجات مختارة بعناية وروابط مباشرة إلى صفحاتها على AliExpress"><title>Smart Deals | منتجات مختارة</title><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍</text></svg>"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"><style id="css">
+:root{--bg:#f4f6fa;--sf:#fff;--tx:#0f1b2d;--mu:#5a677a;--bd:#dde3ec;--nv:#0b2a4a;--nv2:#143d6b;--gd:#b8893b;--sd:0 1px 2px rgba(11,42,74,.06),0 8px 24px -12px rgba(11,42,74,.18);color-scheme:light}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden}
+body{font-family:'IBM Plex Sans Arabic',Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.7}
+a{color:inherit}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--nv)}
+#intro{position:fixed;inset:0;z-index:100;background:var(--nv);display:grid;place-items:center;transition:opacity .8s,visibility .8s}
+#intro.out{opacity:0;visibility:hidden}
+#intro b{font:700 clamp(2.2rem,11vw,4.2rem)/1 'Playfair Display',Georgia,serif;color:#fff;direction:ltr;display:flex}
+#intro::after{content:"";position:absolute;top:calc(50% + 2.4rem);left:50%;width:0;height:2px;background:var(--gd);transform:translateX(-50%);animation:ln 1.1s .7s forwards}
+@keyframes ln{to{width:min(150px,40vw)}}
+#intro i{font-style:normal;opacity:0;transform:translateY(14px);animation:in .6s ease forwards;animation-delay:calc(var(--i)*60ms)}
+@keyframes in{to{opacity:1;transform:none}}
+.top{text-align:center;font-size:.7rem;padding:.45rem;padding-top:calc(.45rem + env(safe-area-inset-top,0px));background:var(--nv);color:#cfd8e6;letter-spacing:.28em;direction:ltr;font-weight:500}
+.top b{color:var(--gd);font-weight:600}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:center;padding:.7rem 1rem;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.logo{font:700 1.4rem/1 'Playfair Display',Georgia,serif;color:var(--nv);direction:ltr;user-select:none;cursor:pointer}
+.logo::after{content:"";display:block;height:2px;width:34px;background:var(--gd);margin:.35rem auto 0}
+.rv{opacity:0}
+.go .rv.in{opacity:1;animation:up .8s var(--d,0s) cubic-bezier(.2,.8,.3,1) backwards}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.hero{background:linear-gradient(180deg,var(--nv),var(--nv2));color:#fff;text-align:center;padding:3rem 1.2rem 4.6rem}
+.tag{letter-spacing:.4em;font-size:.72rem;color:var(--gd);font-weight:600;direction:ltr}
+.hero h1{font:700 clamp(2.6rem,13vw,5.5rem)/1.1 'Playfair Display',Georgia,serif;direction:ltr;margin:.5rem 0 .2rem}
+.gt{display:inline-block}
+.hero h1::after{content:"";display:block;width:64px;height:2px;background:var(--gd);margin:1rem auto}
+.sub{color:#cfd8e6;font-size:1.02rem;max-width:34rem;margin:0 auto}
+.notice{margin:-2.6rem auto 0;max-width:720px;width:calc(100% - 1.6rem);position:relative;z-index:2}
+.notice>div{display:flex;gap:.9rem;align-items:flex-start;background:var(--sf);border:1px solid var(--bd);border-inline-start:4px solid var(--gd);border-radius:12px;padding:1rem 1.1rem;font-size:.93rem;box-shadow:var(--sd)}
+.notice em{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gd);color:#fff;font:700 1rem/28px Georgia,serif;text-align:center;font-style:normal}
+.notice b{color:var(--nv)}
+.mq{overflow:hidden;margin-top:2rem;border-block:1px solid var(--bd);background:var(--sf);padding:.6rem 0;direction:ltr;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 70s linear infinite;font:600 .78rem 'Playfair Display',Georgia,serif;letter-spacing:.35em;color:var(--mu)}
+.mq span{color:var(--gd);margin:0 1.2rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+main{max-width:1160px;margin:auto;padding:2rem .9rem 3.5rem}
+.sec{font-size:1.35rem;font-weight:700;color:var(--nv);text-align:center;margin-bottom:1.4rem}
+.sec::after{content:"";display:block;width:44px;height:2px;background:var(--gd);margin:.5rem auto 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:1.2rem}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;box-shadow:var(--sd);transition:transform .3s,box-shadow .3s,border-color .3s}
+@media(hover:hover){.card:hover{transform:translateY(-5px);box-shadow:0 18px 36px -16px rgba(11,42,74,.35);border-color:#c5d0df}.card:hover img{transform:scale(1.05)}}
+.card:active{transform:scale(.98)}
+.im{aspect-ratio:1;overflow:hidden;background:#eef1f6}
+.im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.ph{display:grid;place-items:center;height:100%;font:600 .8rem 'Playfair Display',Georgia,serif;letter-spacing:.2em;color:var(--mu);direction:ltr}
+.cb{padding:.85rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.cb h3,.cb p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cb h3{font-size:.95rem;font-weight:600;line-height:1.55;color:var(--nv)}
+.cb p{font-size:.8rem;color:var(--mu);line-height:1.7;flex:1}
+.lk{display:flex;justify-content:center;align-items:center;gap:.4rem;padding:.65rem;border-radius:10px;font-size:.82rem;font-weight:600;color:#fff;text-decoration:none;background:var(--nv);transition:background .25s,transform .2s}
+.lk:hover{background:var(--nv2)}.lk:active{transform:scale(.97)}
+.sk{height:300px;border-radius:14px;background:linear-gradient(100deg,#e9edf3 30%,#f6f8fb 50%,#e9edf3 70%);background-size:300%;animation:sh 1.3s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.empty{grid-column:1/-1;text-align:center;color:var(--mu);padding:3rem 1rem}
+footer{background:var(--nv);color:#cfd8e6;text-align:center;padding:2.6rem 1rem calc(2rem + env(safe-area-inset-bottom,0px));font-size:.85rem}
+footer b{display:block;font:700 clamp(1.8rem,8vw,2.6rem)/1.2 'Playfair Display',Georgia,serif;color:#fff;direction:ltr}
+footer b::after{content:"";display:block;width:44px;height:2px;background:var(--gd);margin:.6rem auto}
+footer small{display:block;letter-spacing:.25em;margin-top:.7rem;direction:ltr;color:var(--gd);font-size:.7rem}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(8,20,38,.6);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:.3s}
+.ov.on{opacity:1;visibility:visible}
+.sh{width:100%;max-width:680px;max-height:92vh;max-height:92dvh;overflow:auto;background:var(--sf);border-radius:20px 20px 0 0;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.3,1);padding-bottom:env(safe-area-inset-bottom,0px);overscroll-behavior:contain}
+.ov.on .sh{transform:none}
+@media(min-width:700px){.ov{align-items:center}.sh{border-radius:18px}}
+.pd{padding:1.3rem}
+.x{position:sticky;top:.6rem;display:block;margin:.6rem auto -3.2rem .6rem;z-index:5;width:38px;height:38px;border-radius:50%;border:1px solid var(--bd);background:rgba(255,255,255,.95);color:var(--nv);font-size:1rem;cursor:pointer;box-shadow:var(--sd)}
+.pd .x{margin:0 auto 0 0;top:0;box-shadow:none}
+.gw{position:relative;background:#fff}
+.gl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;direction:ltr;-webkit-overflow-scrolling:touch}
+.gl::-webkit-scrollbar,.th::-webkit-scrollbar{display:none}
+.gl>*{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;aspect-ratio:1;object-fit:contain;width:100%;background:#fff;user-select:none;-webkit-user-drag:none}
+.ar{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--bd);background:rgba(255,255,255,.93);color:var(--nv);font-size:1.5rem;line-height:1;cursor:pointer;box-shadow:var(--sd);transition:opacity .2s,transform .2s;z-index:3;padding:0 0 .2rem}
+.ar:active{transform:translateY(-50%) scale(.9)}
+.ar.p{left:.6rem}.ar.n{right:.6rem}
+.ar:disabled{opacity:.25;pointer-events:none}
+.ct{position:absolute;bottom:.7rem;left:50%;transform:translateX(-50%);background:rgba(11,42,74,.82);color:#fff;font-size:.75rem;padding:.15rem .8rem;border-radius:99px;direction:ltr;z-index:3;letter-spacing:.1em}
+.th{display:flex;gap:.5rem;overflow-x:auto;padding:.8rem 1.2rem .3rem;scrollbar-width:none;direction:ltr}
+.th img{flex:none;width:58px;height:58px;object-fit:cover;border-radius:8px;border:2px solid transparent;opacity:.6;cursor:pointer;transition:.25s}
+.th img.a{border-color:var(--gd);opacity:1}
+.inf{padding:.8rem 1.3rem 1.6rem}
+.br{display:block;font-size:.68rem;letter-spacing:.3em;color:var(--gd);font-weight:600;direction:ltr;margin-bottom:.3rem}
+.inf h2{font-size:1.35rem;font-weight:700;color:var(--nv);margin-bottom:.6rem;line-height:1.55}
+.inf p{color:#33425a;line-height:2;white-space:pre-line;margin-bottom:1.3rem;font-size:.97rem}
+.lt{font-size:1.1rem;font-weight:700;color:var(--nv);margin-bottom:1rem}
+.lt small{font-size:.75rem;color:var(--mu);font-weight:500;margin-inline-start:.5rem}
+input,textarea{width:100%;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:.8rem 1rem;color:var(--tx);font:inherit;font-size:16px;outline:0;margin-bottom:.7rem;transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus{border-color:var(--nv2);box-shadow:0 0 0 3px rgba(20,61,107,.15)}
+textarea{min-height:90px;resize:vertical}
+.bt{width:100%;border:0;border-radius:10px;padding:.85rem;font:inherit;font-weight:600;color:#fff;background:var(--nv);cursor:pointer;transition:background .25s,transform .2s}
+.bt:hover{background:var(--nv2)}.bt:active{transform:scale(.98)}.bt:disabled{opacity:.6;pointer-events:none}
+.bt.s{background:#fff;color:var(--nv);border:1px solid var(--bd)}
+.up{display:block;text-align:center;padding:.8rem;border:1.5px dashed #b9c4d4;border-radius:10px;margin-bottom:.7rem;cursor:pointer;color:var(--mu);background:#fafbfd}
+.pvs{display:flex;gap:.6rem;flex-wrap:wrap}.pi{position:relative;width:64px;height:64px;margin-bottom:.7rem}.pi img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.pi button{position:absolute;top:-6px;left:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--nv);color:#fff;font-size:.7rem}
+.ro{display:flex;align-items:center;gap:.7rem;padding:.55rem;border:1px solid var(--bd);border-radius:12px;margin-bottom:.5rem}
+.ro img{width:44px;height:44px;border-radius:8px;object-fit:cover}
+.ro span{flex:1;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ro button{border:1px solid var(--bd);background:#fff;color:var(--nv);border-radius:8px;width:36px;height:36px;font-size:1rem}
+.shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+#toast{position:fixed;bottom:calc(1.4rem + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,30px);background:var(--nv);color:#fff;padding:.7rem 1.3rem;border-radius:12px;opacity:0;transition:.35s;z-index:200;font-size:.9rem;pointer-events:none;max-width:90vw;text-align:center;line-height:1.7}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style></head><body><template id="shell"><div id="intro"><b></b></div>
+<div class="top">POWERED BY <b>ALIEXPRESS</b></div>
+<header><div class="logo" id="logo">Smart Deals</div></header>
+<section class="hero"><p class="tag rv">SMART DEALS</p><h1 class="rv" style="--d:.1s"><span class="gt">Smart Deals</span></h1><p class="sub rv" style="--d:.2s">منتجات مختارة بعناية، وروابط مباشرة إلى صفحاتها الرسمية على AliExpress.</p></section>
+<div class="notice rv" style="--d:.3s"><div><em>!</em><p><b>تنبيه مهم</b><br>يوجد أسفل كل منتج الرابط الخاص به؛ اضغط عليه للانتقال مباشرة إلى صفحة المنتج على AliExpress.</p></div></div>
+<div class="mq"><div id="mq"></div></div>
+<main><h2 class="sec rv">المنتجات المختارة</h2><div class="grid" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></main>
+<footer><b>Smart Deals</b>نختار لك الأفضل، ويتم الشراء عبر AliExpress<small>POWERED BY ALIEXPRESS</small></footer>
+<div class="ov" id="pm"><div class="sh" id="pd"></div></div>
+<div class="ov" id="lg"><form class="sh pd" id="lf" autocomplete="off"><button type="button" class="x" data-c aria-label="إغلاق">✕</button><h2 class="lt" style="margin-top:.5rem">دخول المشرف</h2><input id="u" placeholder="اسم المستخدم" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" required><input id="pw" type="password" placeholder="كلمة المرور" dir="ltr" required><button class="bt">دخول</button></form></div>
+<div class="ov" id="ad"><div class="sh pd"><button type="button" class="x" data-c aria-label="إغلاق">✕</button><h2 class="lt" style="margin-top:.5rem">لوحة التحكم <small id="ft">منتج جديد</small></h2>
+<form id="pf"><input id="nm" placeholder="اسم المنتج" maxlength="120" required><textarea id="bi" placeholder="وصف المنتج" maxlength="1500"></textarea><input id="li" type="url" placeholder="رابط المنتج https://..." dir="ltr" required><label class="up">اختر صوراً من الجهاز<input id="fi" type="file" accept="image/*" multiple hidden></label><div id="pv" class="pvs"></div><textarea id="iu" dir="ltr" placeholder="أو الصق روابط صور (رابط في كل سطر)"></textarea><button class="bt" id="sv">➕ إضافة المنتج</button></form>
+<button type="button" class="bt" id="dl" style="margin-top:1.2rem">⬇️ تحميل الموقع المحدّث</button><p id="dh" style="font-size:.8rem;color:var(--mu);line-height:1.8;margin-top:.5rem"></p><h3 class="lt" style="margin-top:1.2rem">المنتجات</h3><div id="al"></div><button type="button" class="bt s" id="lo" style="margin-top:1rem">تسجيل الخروج</button></div></div>
+<div id="toast"></div>
+</template><script type="application/json" id="data">{"v":1,"products":[]}</script><script id="app">const CSS=document.getElementById('css').textContent,SHELL=document.getElementById('shell').innerHTML,APP=document.getElementById('app').textContent,HEAD="<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><meta name=\"theme-color\" content=\"#0b2a4a\"><meta name=\"color-scheme\" content=\"light\"><meta name=\"description\" content=\"Smart Deals: \u0645\u0646\u062a\u062c\u0627\u062a \u0645\u062e\u062a\u0627\u0631\u0629 \u0628\u0639\u0646\u0627\u064a\u0629 \u0648\u0631\u0648\u0627\u0628\u0637 \u0645\u0628\u0627\u0634\u0631\u0629 \u0625\u0644\u0649 \u0635\u0641\u062d\u0627\u062a\u0647\u0627 \u0639\u0644\u0649 AliExpress\"><title>Smart Deals | \u0645\u0646\u062a\u062c\u0627\u062a \u0645\u062e\u062a\u0627\u0631\u0629</title><link rel=\"icon\" href=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>\ud83d\udecd</text></svg>\"><link href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap\" rel=\"stylesheet\">";
+document.body.insertAdjacentHTML('afterbegin',SHELL);
+const build=st=>'<!DOCTYPE html><html lang="ar" dir="rtl"><head>'+HEAD+'<style id="css">'+CSS+'</style></head><body><template id="shell">'+SHELL+'</template><script type="application/json" id="data">'+JSON.stringify(st).replace(/</g,'\\u003c')+'</scr'+'ipt><script id="app">'+APP+'</scr'+'ipt></body></html>';
+const ss={g:k=>{try{return sessionStorage.getItem(k)}catch{}},s:(k,v)=>{try{sessionStorage.setItem(k,v)}catch{}},d:k=>{try{sessionStorage.removeItem(k)}catch{}}};
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const su=u=>/^https:\/\//i.test(u)?u:'#',si=u=>/^(https:\/\/|\/_blob\/|data:image\/(jpeg|png|webp);base64,)/i.test(u)?u:'';
+const alive=()=>{const t=+ss.g('sdok');return t>0&&Date.now()-t<18e5};
+document.addEventListener('error',ev=>{if(ev.target.tagName==='IMG')ev.target.style.visibility='hidden'},true);
+let D={},imgs=[],eid=null;try{D=JSON.parse(document.getElementById('data').textContent)}catch{}const BASE=D.products||[];let W=BASE,P=BASE;try{const d=JSON.parse(localStorage.sdd);if(d.base===D.v)W=d.products}catch{}
+const sync=()=>document.body.style.overflow=$('.ov.on')?'hidden':'';
+const show=s=>{$(s).classList.add('on');sync()},hide=s=>{$(s).classList.remove('on');sync()};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.i);toast.i=setTimeout(()=>t.classList.remove('on'),4200)};
+const io=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+$$('.rv').forEach(x=>io.observe(x));
+$('#intro b').innerHTML=[...'Smart Deals'].map((c,i)=>`<i style="--i:${i}">${c==' '?'&nbsp;':c}</i>`).join('');
+$('#mq').innerHTML='SMART DEALS<span>◆</span>'.repeat(24);
+setTimeout(()=>{$('#intro').classList.add('out');document.body.classList.add('go')},ss.g('sdm')?0:2200);
+
+const card=(p,i)=>{const im=si(p.images[0]||'');return `<article class="card rv" style="--d:${(i%4)*.08}s" data-id="${e(p.id)}"><div class="im">${im?`<img loading="lazy" src="${e(im)}" alt="${e(p.name)}" draggable="false">`:'<div class="ph">SMART DEALS</div>'}</div><div class="cb"><h3>${e(p.name)}</h3><p>${e(p.bio)}</p><a class="lk" href="${e(su(p.link))}" target="_blank" rel="noopener noreferrer nofollow sponsored">صفحة المنتج ↗</a></div></article>`};
+const draw=()=>{const g=$('#grid');g.innerHTML=P.length?P.map(card).join(''):'<div class="empty">لا توجد منتجات حالياً.<br>يرجى العودة قريباً — Smart Deals</div>';g.querySelectorAll('.rv').forEach(x=>io.observe(x))};
+const view=()=>{P=alive()?W:BASE;draw()},load=view;
+$('#grid').onclick=ev=>{if(ev.target.closest('.lk'))return;const c=ev.target.closest('.card');c&&openP(c.dataset.id)};
+
+let gi=0,gN=0;
+const go=k=>{const g=$('#gl');if(!g)return;k=Math.max(0,Math.min(gN-1,k));g.scrollTo({left:k*g.clientWidth,behavior:'smooth'})};
+const mark=()=>{const g=$('#gl');if(!g)return;const k=Math.round(g.scrollLeft/(g.clientWidth||1));if(k===gi&&g.dataset.ok)return;gi=k;g.dataset.ok=1;const c=$('#ct');if(c)c.textContent=(k+1)+' / '+gN;$$('.th img').forEach((t,j)=>t.classList.toggle('a',j===k));const a=$('.th img.a');if(a)a.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});const p=$('.ar.p'),n=$('.ar.n');if(p)p.disabled=k<=0;if(n)n.disabled=k>=gN-1};
+const openP=id=>{const p=P.find(x=>x.id===id);if(!p)return;const im=p.images.map(si).filter(Boolean);gN=im.length;gi=0;
+ $('#pd').innerHTML=`<button class="x" data-c aria-label="إغلاق">✕</button><div class="gw"><div class="gl" id="gl">${im.length?im.map((s,k)=>`<img src="${e(s)}" alt="${e(p.name)} ${k+1}" draggable="false">`).join(''):'<div class="ph">SMART DEALS</div>'}</div>${gN>1?`<button class="ar p" aria-label="السابق" data-g="-1">‹</button><button class="ar n" aria-label="التالي" data-g="1">›</button><div class="ct" id="ct">1 / ${gN}</div>`:''}</div>${gN>1?`<div class="th">${im.map((s,k)=>`<img src="${e(s)}" alt="" data-t="${k}"${k?'':' class="a"'}>`).join('')}</div>`:''}<div class="inf"><small class="br">SMART DEALS</small><h2>${e(p.name)}</h2><p>${e(p.bio)}</p><a class="lk" href="${e(su(p.link))}" target="_blank" rel="noopener noreferrer nofollow sponsored">الانتقال إلى صفحة المنتج على AliExpress ↗</a></div>`;
+ const g=$('#gl');let r;g.onscroll=()=>{cancelAnimationFrame(r);r=requestAnimationFrame(mark)};mark();
+ $('#pd').scrollTop=0;show('#pm');history.pushState({m:1},'')};
+$('#pd').onclick=ev=>{const a=ev.target.closest('[data-g]'),t=ev.target.closest('[data-t]');if(a)go(gi+ +a.dataset.g);else if(t)go(+t.dataset.t)};
+const closeP=()=>history.state&&history.state.m?history.back():hide('#pm');
+onpopstate=()=>hide('#pm');
+const cl=o=>o.id==='pm'?closeP():hide('#'+o.id);
+document.addEventListener('click',ev=>{const o=ev.target.closest('.ov');if(o&&(ev.target===o||ev.target.closest('[data-c]')))cl(o)});
+
+/* ---- admin (hidden): Shift+Q, or tap the logo 5 times on mobile ---- */
+const adm=()=>{const o=$('#ad.on,#lg.on');if(o)return hide('#'+o.id);if(alive()){ss.s('sdok',String(Date.now()));view();dh();rl();show('#ad')}else{ss.d('sdok');show('#lg');setTimeout(()=>$('#u').focus(),400)}};
+addEventListener('keydown',ev=>{if($('#pm.on')&&/^Arrow(Left|Right)$/.test(ev.key))go(gi+(ev.key==='ArrowRight'?1:-1));else if(ev.key==='Escape')$$('.ov.on').forEach(cl);else if(ev.shiftKey&&ev.code==='KeyQ'&&!/INPUT|TEXTAREA/.test(ev.target.tagName)){ev.preventDefault();adm()}});
+let n=0,tm;$('#logo').onclick=()=>{clearTimeout(tm);tm=setTimeout(()=>n=0,1500);if(++n>=5){n=0;adm()}};
+const SALT='7e30274859658c6dbeb0de8a061d9588',HASH='ad41453f1960aa7d09fdf0a57c6cd1b314af4c9f4f74b8744d685ee584c3d4fa',kdf=async(u,p)=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(u.trim().toLowerCase()+'\u0000'+p),'PBKDF2',false,['deriveBits']);return [...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(SALT),iterations:250000},k,256))].map(x=>x.toString(16).padStart(2,'0')).join('')};
+let bad=0,lock=0;
+$('#lf').onsubmit=async ev=>{ev.preventDefault();if(Date.now()<lock){toast('محاولات كثيرة، حاول بعد قليل');return}
+ let ok=false;try{ok=(await kdf($('#u').value,$('#pw').value))===HASH}catch{}
+ if(ok){bad=0;ss.s('sdok',String(Date.now()));$('#pw').value='';hide('#lg');view();dh();rl();show('#ad')}
+ else{if(++bad>=5){lock=Date.now()+6e4*bad;toast('تم إيقاف المحاولات مؤقتاً')}else toast('بيانات الدخول غير صحيحة');const s=$('#lf');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}};
+$('#lo').onclick=()=>{ss.d('sdok');view();hide('#ad');toast('تم تسجيل الخروج')};
+
+const rp=()=>{$('#pv').innerHTML=imgs.map((s,i)=>`<div class="pi"><img src="${e(s)}" alt=""><button type="button" data-x="${i}">✕</button></div>`).join('')};
+$('#pv').onclick=ev=>{const b=ev.target.closest('[data-x]');if(b){imgs.splice(+b.dataset.x,1);rp()}};
+const shrink=f=>new Promise(ok=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.7))};i.onerror=()=>ok('');i.src=r.result};r.onerror=()=>ok('');r.readAsDataURL(f)});
+$('#fi').onchange=async ev=>{for(const f of ev.target.files){if(imgs.length>=8)break;const d=await shrink(f);d&&imgs.push(d)}ev.target.value='';rp()};
+const rs=()=>{eid=null;imgs=[];$('#pf').reset();rp();$('#sv').textContent='➕ إضافة المنتج';$('#ft').textContent='منتج جديد'};
+const rl=()=>{$('#al').innerHTML=P.length?P.map(p=>`<div class="ro"><img src="${e(si(p.images[0]||''))}" alt=""><span>${e(p.name)}</span><button data-ed="${p.id}">✎</button><button data-del="${p.id}">🗑</button></div>`).join(''):'<p class="empty">لسه مفيش منتجات</p>'};
+$('#al').onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.ed){const p=P.find(x=>x.id===b.dataset.ed);eid=p.id;$('#nm').value=p.name;$('#bi').value=p.bio;$('#li').value=p.link;imgs=[...p.images];rp();$('#sv').textContent='💾 حفظ التعديل';$('#ft').textContent='تعديل منتج';$('#ad .sh').scrollTo({top:0,behavior:'smooth'})}
+ else if(b.dataset.del){if(b.dataset.arm)await persist(P.filter(x=>x.id!==b.dataset.del),'تم الحذف ✓');else{b.dataset.arm=1;b.textContent='✓ تأكيد';b.style.cssText='background:var(--c2);width:auto;padding:0 .7rem';setTimeout(()=>{delete b.dataset.arm;b.textContent='🗑';b.style.cssText=''},3000)}}};
+const d2b=d=>{const[h,b]=d.split(','),a=atob(b),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return new Blob([u],{type:h.slice(5,h.indexOf(';'))})};
+const cap=async n=>{try{return await window.claude.use(n)}catch{return null}};
+const up=async l=>{const as=await cap('assets');return Promise.all(l.map(async s=>{if(!as||!s.startsWith('data:'))return s;try{return (await as.upload(d2b(s))).url}catch{return s}}))};
+const persist=async(list,msg)=>{if(!alive()){toast('انتهت الجلسة، سجّل الدخول من جديد');hide('#ad');show('#lg');return false}if(list.length>80){toast('الحد الأقصى 80 منتجاً');return false}ss.s('sdok',String(Date.now()));W=list;try{localStorage.sdd=JSON.stringify({base:D.v,products:W})}catch{}view();rl();dh();toast(msg);return true};
+const dh=()=>{let s=0;try{s=build({v:1,products:W}).length/1048576}catch{}$('#dh').textContent=(W!==BASE?'⚠️ عندك تعديلات لسه متحمّلتش. ':'')+'بعد ما تخلّص إضافة وتعديل المنتجات اضغط "تحميل الموقع المحدّث" وارفع الملف الجديد مكان القديم على الاستضافة. حجم الموقع دلوقتي '+(Math.round(s*10)/10)+' ميجا'+(s>8?' (كبير شوية: قلّل الصور أو استخدم لينكات صور)':'')+'.'};
+const dl=()=>{try{const h=build({v:Date.now(),products:W}),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download='index.html';document.body.appendChild(a);a.click();a.remove();toast('اتنزل ملف index.html ✓ ارفعه مكان القديم')}catch{toast('حصل خطأ في التنزيل، جرب من متصفح Chrome')}};
+$('#pf').onsubmit=async ev=>{ev.preventDefault();const btn=$('#sv'),lb=eid?'💾 حفظ التعديل':'➕ إضافة المنتج',urls=$('#iu').value.split(/\s+/).filter(s=>/^https:\/\//.test(s));
+ btn.disabled=true;btn.textContent='⏳ بيتحفظ...';
+ try{const it={id:eid||Math.random().toString(16).slice(2,10),name:$('#nm').value.trim(),bio:$('#bi').value.trim(),link:$('#li').value.trim(),images:(await up(imgs)).concat(urls).slice(0,8)};
+  if(!it.name||!/^https:\/\//i.test(it.link))throw 0;
+  if(await persist(eid?P.map(p=>p.id===eid?it:p):[it,...P],eid?'تم التعديل ✓':'تمت الإضافة ✓')){rs();btn.disabled=false;return}}
+ catch{toast('تأكد من الاسم واللينك')}
+ btn.disabled=false;btn.textContent=lb};
+load();dh();$('#dl').onclick=dl;
+</script></body></html>
